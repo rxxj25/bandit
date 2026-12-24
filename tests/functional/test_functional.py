@@ -173,6 +173,14 @@ class FunctionalTests(testtools.TestCase):
         }
         self.check_example("hardcoded-passwords.py", expect)
 
+    def test_async_function_checks(self):
+        """Test that FunctionDef checks also run on async functions."""
+        expect = {
+            "SEVERITY": {"UNDEFINED": 0, "LOW": 1, "MEDIUM": 1, "HIGH": 0},
+            "CONFIDENCE": {"UNDEFINED": 0, "LOW": 0, "MEDIUM": 2, "HIGH": 0},
+        }
+        self.check_example("async-function-checks.py", expect)
+
     def test_hardcoded_tmp(self):
         """Test for hard-coded /tmp, /var/tmp, /dev/shm."""
         expect = {
