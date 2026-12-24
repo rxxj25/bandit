@@ -69,6 +69,13 @@ class TestInit(testtools.TestCase):
             utils.ConfigError, f.name, config.BanditConfig, f.name
         )
 
+    def test_yaml_not_a_dict(self):
+        for contents in ("", "1", "- profiles"):
+            f = self.useFixture(TempFile(contents))
+            self.assertRaisesRegex(
+                utils.ConfigError, f.name, config.BanditConfig, f.name
+            )
+
 
 class TestGetOption(testtools.TestCase):
     def setUp(self):
